@@ -65,6 +65,7 @@
     if (!asset) return;
     var ver = String(rel.tag_name || '').replace(/^v/i, '');
     if (ver) $$('[data-version]').forEach(function (n) { n.textContent = 'Version ' + ver; });
+    if (ver) $$('[data-version-short]').forEach(function (n) { n.textContent = 'v' + ver; });
     if (asset.size) {
       var mb = (asset.size / 1048576).toFixed(asset.size > 10485760 ? 0 : 1);
       $$('[data-size]').forEach(function (n) { n.textContent = ', ' + mb + ' MB'; });

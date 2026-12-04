@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LiveControl – Control Ableton Live from your phone</title>
   <meta name="description" content="LiveControl is a free, open source Mac app that turns any phone, tablet or laptop on your Wi-Fi into a setlist remote for Ableton Live.">
-  <meta name="theme-color" content="#E7EAEE">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:title" content="LiveControl – Control Ableton Live from your phone">
-  <meta property="og:description" content="A free, open source setlist remote for Ableton Live. Jump songs, loop sections and mute tracks from any device on your Wi-Fi.">
+  <meta property="og:description" content="A free, open source setlist remote for Ableton Live. Jump songs, loop sections, mix in-ears and message the crew from any device on your Wi-Fi.">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="preload" href="assets/fonts/dmsans-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">
   {
@@ -20,10 +22,10 @@
     "name": "LiveControl",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "macOS 13 or later",
-    "softwareVersion": "2.1.3",
+    "softwareVersion": "3.0.0",
     "isAccessibleForFree": true,
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "downloadUrl": "https://github.com/35socks/LiveControl/releases/download/V2.1.3/LiveControl-V2.1.3.zip",
+    "downloadUrl": "https://github.com/35socks/LiveControl/releases/download/V3.0.0/LiveControl-v3.0.0.zip",
     "description": "A setlist remote for Ableton Live that runs on your local network."
   }
   </script>
@@ -32,26 +34,45 @@
 
 <a class="skip" href="#main">Skip to content</a>
 
+<!-- Icons: Font Awesome Free 7 (CC BY 4.0, fontawesome.com), the same icons the app uses -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5.5v13a.5.5 0 0 1-.8.4L10.5 12.4a.5.5 0 0 1 0-.8l8.7-6.5a.5.5 0 0 1 .8.4z"/></symbol>
-  <symbol id="i-next" viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5.5v13a.5.5 0 0 0 .8.4l8.7-6.5a.5.5 0 0 0 0-.8L4.8 5.1a.5.5 0 0 0-.8.4z"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.6v14.8a.6.6 0 0 0 .9.5l11.6-7.4a.6.6 0 0 0 0-1L7.9 4.1a.6.6 0 0 0-.9.5z"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></symbol>
-  <symbol id="i-stop" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></symbol>
-  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M7 7h9.2l-1.6-1.6L16 4l4 4-4 4-1.4-1.4L16.2 9H7a2 2 0 0 0-2 2v1H3v-1a4 4 0 0 1 4-4zm10 10H7.8l1.6 1.6L8 20l-4-4 4-4 1.4 1.4L7.8 15H17a2 2 0 0 0 2-2v-1h2v1a4 4 0 0 1-4 4z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 384 512"><path d="M363 36.8c-12.9-7-28.7-6.3-41 1.8L64 208.1 64 64c0-17.7-14.3-32-32-32S0 46.3 0 64L0 448c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144.1 258 169.6c12.3 8.1 28 8.8 41 1.8s21-20.5 21-35.2l0-368c0-14.7-8.1-28.2-21-35.2z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 384 512"><path d="M21 36.8c12.9-7 28.7-6.3 41 1.8L320 208.1 320 64c0-17.7 14.3-32 32-32s32 14.3 32 32l0 384c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-144.1-258 169.6c-12.3 8.1-28 8.8-41 1.8S0 454.7 0 440L0 72C0 57.3 8.1 43.8 21 36.8z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 448 512"><path d="M91.2 36.9c-12.4-6.8-27.4-6.5-39.6 .7S32 57.9 32 72l0 368c0 14.1 7.5 27.2 19.6 34.4s27.2 7.5 39.6 .7l336-184c12.8-7 20.8-20.5 20.8-35.1s-8-28.1-20.8-35.1l-336-184z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 448 512"><path d="M64 32l320 0c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 96C0 60.7 28.7 32 64 32z"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 512 512"><path d="M470.6 118.6c12.5-12.5 12.5-32.8 0-45.3l-64-64c-9.2-9.2-22.9-11.9-34.9-6.9S352 19.1 352 32l0 32-160 0C86 64 0 150 0 256 0 273.7 14.3 288 32 288s32-14.3 32-32c0-70.7 57.3-128 128-128l160 0 0 32c0 12.9 7.8 24.6 19.8 29.6s25.7 2.2 34.9-6.9l64-64zM41.4 393.4c-12.5 12.5-12.5 32.8 0 45.3l64 64c9.2 9.2 22.9 11.9 34.9 6.9S160 492.9 160 480l0-32 160 0c106 0 192-86 192-192 0-17.7-14.3-32-32-32s-32 14.3-32 32c0 70.7-57.3 128-128 128l-160 0 0-32c0-12.9-7.8-24.6-19.8-29.6s-25.7-2.2-34.9 6.9l-64 64z"/></symbol>
+  <symbol id="i-comms" viewBox="0 0 512 512"><path d="M256 480c141.4 0 256-107.5 256-240S397.4 0 256 0 0 107.5 0 240c0 54.3 19.2 104.3 51.6 144.5L2.8 476.8c-4.8 9-3.3 20 3.6 27.5s17.8 9.8 27.1 5.8l118.4-50.7C183.7 472.6 218.9 480 256 480zM128 208a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm128 0a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm96 32a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 512 512"><path d="M32 64C14.3 64 0 78.3 0 96s14.3 32 32 32l86.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48L480 128c17.7 0 32-14.3 32-32s-14.3-32-32-32L265.3 64C253 35.7 224.8 16 192 16s-61 19.7-73.3 48L32 64zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l246.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48l54.7 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-54.7 0c-12.3-28.3-40.5-48-73.3-48s-61 19.7-73.3 48L32 224zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l54.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48L480 448c17.7 0 32-14.3 32-32s-14.3-32-32-32l-246.7 0c-12.3-28.3-40.5-48-73.3-48s-61 19.7-73.3 48L32 384z"/></symbol>
+  <symbol id="i-mixer" viewBox="0 0 448 512"><path d="M64 224c0-88.4 71.6-160 160-160s160 71.6 160 160l0 37.5c-10-3.5-20.8-5.5-32-5.5l-16 0c-26.5 0-48 21.5-48 48l0 128c0 26.5 21.5 48 48 48l16 0c53 0 96-43 96-96l0-160C448 100.3 347.7 0 224 0S0 100.3 0 224L0 384c0 53 43 96 96 96l16 0c26.5 0 48-21.5 48-48l0-128c0-26.5-21.5-48-48-48l-16 0c-11.2 0-22 1.9-32 5.5L64 224z"/></symbol>
+  <symbol id="i-canvas" viewBox="0 0 448 512"><path d="M384 96l-128 0 0 128 128 0 0-128zm64 128l0 192c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 96C0 60.7 28.7 32 64 32l320 0c35.3 0 64 28.7 64 64l0 128zM64 288l0 128 128 0 0-128-128 0zm128-64l0-128-128 0 0 128 128 0zm64 64l0 128 128 0 0-128-128 0z"/></symbol>
+  <symbol id="i-lyrics" viewBox="0 0 384 512"><path d="M96 96c0-53 43-96 96-96 50.3 0 91.6 38.7 95.7 88L232 88c-13.3 0-24 10.7-24 24s10.7 24 24 24l56 0 0 48-56 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l55.7 0c-4.1 49.3-45.3 88-95.7 88-53 0-96-43-96-96L96 96zM24 160c13.3 0 24 10.7 24 24l0 40c0 79.5 64.5 144 144 144s144-64.5 144-144l0-40c0-13.3 10.7-24 24-24s24 10.7 24 24l0 40c0 97.9-73.3 178.7-168 190.5l0 49.5 48 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-144 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l48 0 0-49.5C73.3 402.7 0 321.9 0 224l0-40c0-13.3 10.7-24 24-24z"/></symbol>
+  <symbol id="i-perform" viewBox="0 0 512 512"><path d="M448 96l0 256-384 0 0-256 384 0zM64 32C28.7 32 0 60.7 0 96L0 352c0 35.3 28.7 64 64 64l144 0-16 48-72 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l272 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-72 0-16-48 144 0c35.3 0 64-28.7 64-64l0-256c0-35.3-28.7-64-64-64L64 32z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 512 512"><path d="M256 512a256 256 0 1 1 0-512 256 256 0 1 1 0 512zm0-192a32 32 0 1 0 0 64 32 32 0 1 0 0-64zm0-192c-18.2 0-32.7 15.5-31.4 33.7l7.4 104c.9 12.6 11.4 22.3 23.9 22.3 12.6 0 23-9.7 23.9-22.3l7.4-104c1.3-18.2-13.1-33.7-31.4-33.7z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 320 512"><path d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 448 512"><path d="M201.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 338.7 54.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 448 512"><path d="M32 288c-17.7 0-32 14.3-32 32s14.3 32 32 32l384 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 288zm0-128c-17.7 0-32 14.3-32 32s14.3 32 32 32l384 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 160z"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 448 512"><path d="M64 160l64 0 0-64-64 0 0 64zM0 80C0 53.5 21.5 32 48 32l96 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-96 0c-26.5 0-48-21.5-48-48L0 80zM64 416l64 0 0-64-64 0 0 64zM0 336c0-26.5 21.5-48 48-48l96 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-96 0c-26.5 0-48-21.5-48-48l0-96zM320 96l0 64 64 0 0-64-64 0zM304 32l96 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-96 0c-26.5 0-48-21.5-48-48l0-96c0-26.5 21.5-48 48-48zM288 352a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm0 64c17.7 0 32 14.3 32 32s-14.3 32-32 32-32-14.3-32-32 14.3-32 32-32zm96 32c0-17.7 14.3-32 32-32s32 14.3 32 32-14.3 32-32 32-32-14.3-32-32zm32-96a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm-32 32a32 32 0 1 1 -64 0 32 32 0 1 1 64 0z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 448 512"><path d="M256 32c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 210.7-41.4-41.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0l96-96c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 242.7 256 32zM64 320c-35.3 0-64 28.7-64 64l0 32c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-32c0-35.3-28.7-64-64-64l-46.9 0-56.6 56.6c-31.2 31.2-81.9 31.2-113.1 0L110.9 320 64 320zm304 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 384 512"><path d="M128 96l0 64 128 0 0-64c0-35.3-28.7-64-64-64s-64 28.7-64 64zM64 160l0-64C64 25.3 121.3-32 192-32S320 25.3 320 96l0 64c35.3 0 64 28.7 64 64l0 224c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 224c0-35.3 28.7-64 64-64z"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 576 512"><path d="M288 96c-90.9 0-173.2 36-233.7 94.6-12.7 12.3-33 12-45.2-.7s-12-33 .7-45.2C81.7 74.9 179.9 32 288 32S494.3 74.9 566.3 144.7c12.7 12.3 13 32.6 .7 45.2s-32.6 13-45.2 .7C461.2 132 378.9 96 288 96zM240 432a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM168 326.2c-11.7 13.3-31.9 14.5-45.2 2.8s-14.5-31.9-2.8-45.2C161 237.4 221.1 208 288 208s127 29.4 168 75.8c11.7 13.3 10.4 33.5-2.8 45.2s-33.5 10.4-45.2-2.8C378.6 292.9 335.8 272 288 272s-90.6 20.9-120 54.2z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 448 512"><path d="M434.8 70.1c14.3 10.4 17.5 30.4 7.1 44.7l-256 352c-5.5 7.6-14 12.3-23.4 13.1s-18.5-2.7-25.1-9.3l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l101.5 101.5 234-321.7c10.4-14.3 30.4-17.5 44.7-7.1z"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 448 512"><path d="M224 64c-79 0-144.7 57.3-157.7 132.7 9.3-3 19.3-4.7 29.7-4.7l16 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-16 0c-53 0-96-43-96-96l0-64C0 100.3 100.3 0 224 0S448 100.3 448 224l0 168.1c0 66.3-53.8 120-120.1 120l-87.9-.1-32 0c-26.5 0-48-21.5-48-48s21.5-48 48-48l32 0c26.5 0 48 21.5 48 48l0 0 40 0c39.8 0 72-32.2 72-72l0-20.9c-14.1 8.2-30.5 12.8-48 12.8l-16 0c-26.5 0-48-21.5-48-48l0-96c0-26.5 21.5-48 48-48l16 0c10.4 0 20.3 1.6 29.7 4.7-13-75.3-78.6-132.7-157.7-132.7z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 448 512"><path d="M338.8-9.9c11.9 8.6 16.3 24.2 10.9 37.8L271.3 224 416 224c13.5 0 25.5 8.4 30.1 21.1s.7 26.9-9.6 35.5l-288 240c-11.3 9.4-27.4 9.9-39.3 1.3s-16.3-24.2-10.9-37.8L176.7 288 32 288c-13.5 0-25.5-8.4-30.1-21.1s-.7-26.9 9.6-35.5l288-240c11.3-9.4 27.4-9.9 39.3-1.3z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 512 512"><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3 .3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5 .3-6.2 2.3zm44.2-1.7c-2.9 .7-4.9 2.6-4.6 4.9 .3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM252.8 8c-138.7 0-244.8 105.3-244.8 244 0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1 100-33.2 167.8-128.1 167.8-239 0-138.7-112.5-244-251.2-244zM105.2 352.9c-1.3 1-1 3.3 .7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3 .3 2.9 2.3 3.9 1.6 1 3.6 .7 4.3-.7 .7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3 .7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3 .7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></symbol>
 </svg>
 
 <header class="bar" id="bar">
   <div class="bar-in">
-    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="30" height="30">LiveControl</a>
+    <a class="brand" href="#top"><span class="logo" aria-hidden="true">LC</span>LiveControl</a>
     <nav class="bar-links" aria-label="Page sections">
-      <a href="#cues">Cue names</a>
-      <a href="#features">Features</a>
-      <a href="#how">How it works</a>
-      <a href="#setup">Setup</a>
-      <a href="#faq">Questions</a>
+      <a href="#cues"><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg><span>Cue names</span></a>
+      <a href="#features"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg><span>Features</span></a>
+      <a href="#how"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span>How it works</span></a>
+      <a href="#setup"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Setup</span></a>
+      <a href="#faq"><svg class="ic" aria-hidden="true"><use href="#i-comms"/></svg><span>Questions</span></a>
     </nav>
-    <a class="btn btn-sm" href="https://github.com/35socks/LiveControl/releases/download/V2.1.3/LiveControl-V2.1.3.zip" data-download>Download</a>
+    <span class="bar-status" data-version-short>v3.0.0</span>
+    <a class="btn btn-sm" href="https://github.com/35socks/LiveControl/releases/download/V3.0.0/LiveControl-v3.0.0.zip" data-download><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Download</a>
   </div>
   <div class="playhead" aria-hidden="true"><i></i></div>
 </header>
@@ -62,16 +83,24 @@
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="hero-in">
       <div class="hero-copy">
-        <h1 id="hero-title">Control Ableton Live from your phone.</h1>
-        <p class="lead">LiveControl turns any phone, tablet or laptop on your Wi-Fi into a setlist remote. Jump to a song, loop a section, mute a track, and keep your hands off the laptop.</p>
+        <p class="eyebrow">Version 3.0 · Free for Mac</p>
+        <h1 id="hero-title">Control Ableton Live from <em>your phone.</em></h1>
+        <p class="lead">LiveControl turns any phone, tablet or laptop on your Wi-Fi into a setlist remote. Jump to a song, loop a section, mix your in-ears and message the crew, and keep your hands off the laptop.</p>
         <div class="cta">
-          <a class="btn btn-lg" href="https://github.com/35socks/LiveControl/releases/download/V2.1.3/LiveControl-V2.1.3.zip" data-download>Download for Mac</a>
-          <a class="textlink" href="#setup">See how setup works</a>
+          <a class="btn btn-lg" href="https://github.com/35socks/LiveControl/releases/download/V3.0.0/LiveControl-v3.0.0.zip" data-download><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Download for Mac</a>
+          <a class="textlink" href="#setup">See how setup works <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></a>
         </div>
-        <p class="fine"><span data-version>Version 2.1.3</span><span data-size></span>. Free and open source. Needs macOS 13 or later and Ableton Live. No account, no cloud.</p>
+        <p class="fine"><span data-version>Version 3.0.0</span><span data-size></span>. Free and open source. Needs macOS 13 or later and Ableton Live. No account, no cloud.</p>
         <div class="notmac" data-not-mac hidden>
           <p data-not-mac-text></p>
           <button class="btn btn-ghost btn-sm" type="button" data-copy-link>Copy download link</button>
+        </div>
+        <div class="new3" aria-label="New in 3.0">
+          <span><b>NEW</b></span>
+          <span><svg class="ic" aria-hidden="true"><use href="#i-mixer"/></svg>In-ear mixer</span>
+          <span><svg class="ic" aria-hidden="true"><use href="#i-comms"/></svg>Crew comms</span>
+          <span><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg>Note markers</span>
+          <span><svg class="ic" aria-hidden="true"><use href="#i-canvas"/></svg>Custom screens</span>
         </div>
       </div>
 
@@ -79,7 +108,7 @@
         <div class="demo" id="demo" aria-label="Interactive LiveControl demo">
           <p class="demo-fallback">Turn on JavaScript to try the demo.</p>
         </div>
-        <p class="demo-note">This is a working demo, not a screenshot. Tap songs, sections and tabs.</p>
+        <p class="demo-note">A working demo, not a screenshot. Tap songs, sections, the note, Loop and the menu icons.</p>
       </div>
     </div>
   </section>
@@ -88,18 +117,21 @@
   <section class="block" id="cues" aria-labelledby="cues-title">
     <div class="in">
       <div class="block-head">
+        <p class="eyebrow">Setlist</p>
         <h2 id="cues-title">Your locators are the setlist.</h2>
-        <p class="sec-lead">Name cues in Live and LiveControl builds the list for you. Two small tags change how a cue behaves.</p>
+        <p class="sec-lead">Name cues in Live and LiveControl builds the list for you. A few small tags change how a cue behaves.</p>
       </div>
 
       <figure class="cues">
-        <div class="cues-scroll" role="img" aria-label="An Ableton timeline with five named cues: Opening, Midnight Drive, Afterglow [STOP], Static and Outro +LOOP.">
+        <div class="cues-scroll" role="img" aria-label="An Ableton timeline with named cues: Opening, Midnight Drive, > Chorus +LOOP, SONG END, !! TUNE DOWN !! +LOOP, Afterglow, [STOP] and Static.">
           <div class="ruler" aria-hidden="true">
-            <span class="flag" style="--x:1%;--c:var(--blue)"><b>Opening</b></span>
-            <span class="flag" style="--x:19%;--c:var(--green)"><b>Midnight Drive</b></span>
-            <span class="flag" style="--x:44%;--c:var(--orange)"><b>Afterglow <span class="tag">[STOP]</span></b></span>
-            <span class="flag" style="--x:68%;--c:var(--yellow)"><b>Static</b></span>
-            <span class="flag" style="--x:84%;--c:var(--yellow)"><b>Outro <span class="tag">+LOOP</span></b></span>
+            <span class="flag" style="--x:1%;--c:var(--c-blue)"><b>Opening</b></span>
+            <span class="flag" style="--x:14%;--c:var(--c-green)"><b>Midnight Drive</b></span>
+            <span class="flag" style="--x:29%;--c:#9ca3af"><b>&gt; Chorus <span class="tag">+LOOP</span></b></span>
+            <span class="flag" style="--x:46%;--c:#9ca3af"><b>SONG END</b></span>
+            <span class="flag" style="--x:56%;--c:var(--yellow)"><b>!! TUNE DOWN !! <span class="tag">+LOOP</span></b></span>
+            <span class="flag" style="--x:73%;--c:var(--c-orange)"><b>Afterglow</b></span>
+            <span class="flag" style="--x:87%;--c:#9ca3af"><b>[STOP]</b></span>
           </div>
         </div>
         <figcaption>Cues as they would appear on the timeline in Live.</figcaption>
@@ -111,12 +143,24 @@
           <dd>Name a cue, get a song. Songs appear in the order they sit on the timeline, and you can reorder them from any device.</dd>
         </div>
         <div>
-          <dt>Outro <span class="tag">+LOOP</span></dt>
-          <dd>Loops that cue until you move on. LiveControl sets Ableton's own loop brackets, so Live stays in charge of the audio.</dd>
+          <dt>&gt; Chorus <span class="tag">+LOOP</span></dt>
+          <dd>Start a cue with <code>&gt;</code> to make a section. Add <code>+LOOP</code> to any cue and it loops when playback gets there, until you switch it off. LiveControl uses Ableton's own loop brackets.</dd>
         </div>
         <div>
-          <dt>Afterglow <span class="tag">[STOP]</span></dt>
-          <dd>Ends the song and parks the playhead on the next one, ready for Play.</dd>
+          <dt>[STOP]</dt>
+          <dd>Ends the song, stops playback and parks the playhead on the next song, ready for Play.</dd>
+        </div>
+        <div>
+          <dt>!! TUNE DOWN !!</dt>
+          <dd>A note for the band and crew: a banner on every screen, announced bars ahead. Between songs it gets its own row in the setlist and can loop while you retune.</dd>
+        </div>
+        <div>
+          <dt>SONG END</dt>
+          <dd>Marks where a song finishes and moves on to the next song, or to the note right after it. It never stops playback.</dd>
+        </div>
+        <div>
+          <dt>[NEXTMARKER]</dt>
+          <dd>The real start of a song. Jumping to the song lands here and skips any lead-in silence.</dd>
         </div>
       </dl>
     </div>
@@ -126,20 +170,29 @@
   <section class="block" id="features" aria-labelledby="features-title">
     <div class="in">
       <div class="block-head">
+        <p class="eyebrow">Features</p>
         <h2 id="features-title">Built for the stage, not the studio.</h2>
         <p class="sec-lead">Everything runs on your own network. There is nothing to install on the devices you use as remotes.</p>
       </div>
 
       <div class="featgroups">
-        <div class="featgroup" style="--c:var(--blue)">
+        <div class="featgroup is-new" style="--c:var(--green)">
+          <h3>New in 3.0</h3>
+          <dl>
+            <div><dt><svg class="ic" aria-hidden="true"><use href="#i-mixer"/></svg>In-ear mixer</dt><dd>Everyone sets their own monitor mix from their phone. Only the sends to <code>+RETURN</code> returns are touched, so FOH never moves.</dd></div>
+            <div><dt><svg class="ic" aria-hidden="true"><use href="#i-comms"/></svg>Crew comms</dt><dd>One-tap messages like "More click in my ears" or "Show stop" pop up on the right screens, with a Got it.</dd></div>
+            <div><dt><svg class="ic" aria-hidden="true"><use href="#i-canvas"/></svg>Canvas</dt><dd>Build your own screens: giant transport buttons, crew displays, a big click, lyrics.</dd></div>
+          </dl>
+        </div>
+        <div class="featgroup" style="--c:var(--c-blue)">
           <h3>Playing the set</h3>
           <dl>
             <div><dt>Jump anywhere</dt><dd>Tap a song to jump to it. Expand it to reach its sections, or loop one with a single tap.</dd></div>
-            <div><dt>Performance mode</dt><dd>A big, readable now-playing view for a second device on stage.</dd></div>
-            <div><dt>Mute and solo</dt><dd>Control any track from the Tracks tab. Desktop browsers also get keyboard shortcuts.</dd></div>
+            <div><dt>Performance mode</dt><dd>A big, readable now-playing view for a second device on stage, with lyrics.</dd></div>
+            <div><dt>Lyrics and notes</dt><dd>Synced lyrics follow the playhead, and <code>!! notes !!</code> warn the band before a change.</dd></div>
           </dl>
         </div>
-        <div class="featgroup" style="--c:var(--orange)">
+        <div class="featgroup" style="--c:var(--c-orange)">
           <h3>Making it yours</h3>
           <dl>
             <div><dt>Colours and notes</dt><dd>Colour-code songs and keep chords, cues and reminders right on the setlist.</dd></div>
@@ -155,6 +208,7 @@
   <section class="block" id="how" aria-labelledby="how-title">
     <div class="in">
       <div class="block-head">
+        <p class="eyebrow">Getting started</p>
         <h2 id="how-title">Up and running in three steps.</h2>
       </div>
       <ol class="steps">
@@ -178,6 +232,7 @@
   <section class="block" id="setup" aria-labelledby="setup-title">
     <div class="in">
       <div class="block-head">
+        <p class="eyebrow">Ableton</p>
         <h2 id="setup-title">Set up Ableton once.</h2>
         <p class="sec-lead">LiveControl talks to Live through the AbletonJS control surface. You only do this one time, and your progress is saved in this browser.</p>
       </div>
@@ -250,16 +305,17 @@ cp -r /Applications/LiveControl.app/Contents/Resources/LiveControl/node_modules/
     <div class="get-in">
       <img src="assets/icon.png" alt="" width="96" height="96">
       <div class="get-copy">
+        <p class="eyebrow">Download</p>
         <h2 id="get-title">Get LiveControl</h2>
-        <p>Free, open source and runs entirely on your own network. <span data-version>Version 2.1.3</span><span data-size></span>.</p>
+        <p>Free, open source and runs entirely on your own network. <span data-version>Version 3.0.0</span><span data-size></span>.</p>
         <div class="notmac" data-not-mac hidden>
           <p data-not-mac-text></p>
           <button class="btn btn-ghost btn-sm" type="button" data-copy-link>Copy download link</button>
         </div>
       </div>
       <div class="get-actions">
-        <a class="btn btn-lg btn-ink" href="https://github.com/35socks/LiveControl/releases/download/V2.1.3/LiveControl-V2.1.3.zip" data-download>Download for Mac</a>
-        <p class="get-links"><a href="https://github.com/35socks/LiveControl/releases" data-release>Release notes</a> <a href="https://github.com/35socks/LiveControl">Source code</a></p>
+        <a class="btn btn-lg btn-ink" href="https://github.com/35socks/LiveControl/releases/download/V3.0.0/LiveControl-v3.0.0.zip" data-download><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Download for Mac</a>
+        <p class="get-links"><a href="https://github.com/35socks/LiveControl/releases/tag/V3.0.0" data-release>What's new in 3.0</a> <a href="https://github.com/35socks/LiveControl">Source code</a></p>
       </div>
     </div>
   </section>
@@ -268,6 +324,7 @@ cp -r /Applications/LiveControl.app/Contents/Resources/LiveControl/node_modules/
   <section class="block" id="faq" aria-labelledby="faq-title">
     <div class="in in-narrow">
       <div class="block-head">
+        <p class="eyebrow">FAQ</p>
         <h2 id="faq-title">Questions</h2>
       </div>
       <div class="faq">
@@ -284,13 +341,13 @@ cp -r /Applications/LiveControl.app/Contents/Resources/LiveControl/node_modules/
 
 <footer class="foot">
   <div class="foot-in">
-    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="26" height="26">LiveControl</a>
+    <a class="brand" href="#top"><span class="logo" aria-hidden="true">LC</span>LiveControl</a>
     <nav class="foot-links" aria-label="Project links">
-      <a href="https://github.com/35socks/LiveControl/releases/download/V2.1.3/LiveControl-V2.1.3.zip" data-download>Download</a>
+      <a href="https://github.com/35socks/LiveControl/releases/download/V3.0.0/LiveControl-v3.0.0.zip" data-download>Download</a>
       <a href="https://github.com/35socks/LiveControl/releases" data-release>Release notes</a>
       <a href="https://github.com/35socks/LiveControl">Source code</a>
     </nav>
-    <p class="foot-note">Free and open source. LiveControl is not affiliated with Ableton.</p>
+    <p class="foot-note">Free and open source. LiveControl is not affiliated with Ableton. Icons by <a href="https://fontawesome.com">Font Awesome</a> (CC BY 4.0).</p>
   </div>
 </footer>
 
