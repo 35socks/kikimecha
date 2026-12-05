@@ -197,6 +197,9 @@ h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.3; letter-spacing: -.
 .rules > div:nth-child(4) { --c: var(--yellow); }
 .rules > div:nth-child(5) { --c: var(--c-blue); }
 .rules > div:nth-child(6) { --c: var(--c-purple); }
+.rules > div:nth-child(7) { --c: var(--c-blue); }
+.rules > div:nth-child(8) { --c: var(--c-orange); }
+.rules > div:nth-child(9) { --c: var(--c-green); }
 .rules dt { font: 700 .9375rem var(--mono); line-height: 1.3; margin-bottom: 10px; color: var(--text); }
 .rules dd { color: var(--text2); font-size: .9688rem; }
 .rules dd code, .featgroup dd code { white-space: nowrap; }

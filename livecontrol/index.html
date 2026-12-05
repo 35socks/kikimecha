@@ -22,10 +22,10 @@
     "name": "LiveControl",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "macOS 13 or later",
-    "softwareVersion": "3.0.0",
+    "softwareVersion": "3.4.0",
     "isAccessibleForFree": true,
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "downloadUrl": "https://github.com/35socks/LiveControl/releases/download/V3.0.0/LiveControl-v3.0.0.zip",
+    "downloadUrl": "https://github.com/35socks/LiveControl/releases/download/V3.4.0/LiveControl-v3.4.0.zip",
     "description": "A setlist remote for Ableton Live that runs on your local network."
   }
   </script>
@@ -71,8 +71,8 @@
       <a href="#setup"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Setup</span></a>
       <a href="#faq"><svg class="ic" aria-hidden="true"><use href="#i-comms"/></svg><span>Questions</span></a>
     </nav>
-    <span class="bar-status" data-version-short>v3.0.0</span>
-    <a class="btn btn-sm" href="https://github.com/35socks/LiveControl/releases/download/V3.0.0/LiveControl-v3.0.0.zip" data-download><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Download</a>
+    <span class="bar-status" data-version-short>v3.4.0</span>
+    <a class="btn btn-sm" href="https://github.com/35socks/LiveControl/releases/download/V3.4.0/LiveControl-v3.4.0.zip" data-download><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Download</a>
   </div>
   <div class="playhead" aria-hidden="true"><i></i></div>
 </header>
@@ -83,24 +83,24 @@
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="hero-in">
       <div class="hero-copy">
-        <p class="eyebrow">Version 3.0 · Free for Mac</p>
+        <p class="eyebrow">Version 3.4 · Free for Mac</p>
         <h1 id="hero-title">Control Ableton Live from <em>your phone.</em></h1>
         <p class="lead">LiveControl turns any phone, tablet or laptop on your Wi-Fi into a setlist remote. Jump to a song, loop a section, mix your in-ears and message the crew, and keep your hands off the laptop.</p>
         <div class="cta">
-          <a class="btn btn-lg" href="https://github.com/35socks/LiveControl/releases/download/V3.0.0/LiveControl-v3.0.0.zip" data-download><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Download for Mac</a>
+          <a class="btn btn-lg" href="https://github.com/35socks/LiveControl/releases/download/V3.4.0/LiveControl-v3.4.0.zip" data-download><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Download for Mac</a>
           <a class="textlink" href="#setup">See how setup works <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></a>
         </div>
-        <p class="fine"><span data-version>Version 3.0.0</span><span data-size></span>. Free and open source. Needs macOS 13 or later and Ableton Live. No account, no cloud.</p>
+        <p class="fine"><span data-version>Version 3.4.0</span><span data-size></span>. Free and open source. Needs macOS 13 or later and Ableton Live. No account, no cloud.</p>
         <div class="notmac" data-not-mac hidden>
           <p data-not-mac-text></p>
           <button class="btn btn-ghost btn-sm" type="button" data-copy-link>Copy download link</button>
         </div>
-        <div class="new3" aria-label="New in 3.0">
+        <div class="new3" aria-label="New in 3.4">
           <span><b>NEW</b></span>
-          <span><svg class="ic" aria-hidden="true"><use href="#i-mixer"/></svg>In-ear mixer</span>
-          <span><svg class="ic" aria-hidden="true"><use href="#i-comms"/></svg>Crew comms</span>
-          <span><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg>Note markers</span>
-          <span><svg class="ic" aria-hidden="true"><use href="#i-canvas"/></svg>Custom screens</span>
+          <span><svg class="ic" aria-hidden="true"><use href="#i-grip"/></svg>Play your set in any order</span>
+          <span><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg>Plugin controls</span>
+          <span><svg class="ic" aria-hidden="true"><use href="#i-canvas"/></svg>Mixer widgets</span>
+          <span><svg class="ic" aria-hidden="true"><use href="#i-loop"/></svg>+PAUSE and counted loops</span>
         </div>
       </div>
 
@@ -140,15 +140,15 @@
       <dl class="rules">
         <div>
           <dt>Midnight Drive</dt>
-          <dd>Name a cue, get a song. Songs appear in the order they sit on the timeline, and you can reorder them from any device.</dd>
+          <dd>Name a cue, get a song. Songs appear in the order they sit on the timeline. Reorder or skip them from any device and playback follows your order.</dd>
         </div>
         <div>
           <dt>&gt; Chorus <span class="tag">+LOOP</span></dt>
-          <dd>Start a cue with <code>&gt;</code> to make a section. Add <code>+LOOP</code> to any cue and it loops when playback gets there, until you switch it off. LiveControl uses Ableton's own loop brackets.</dd>
+          <dd>Start a cue with <code>&gt;</code> to make a section. Add <code>+LOOP</code> to any cue and it loops when playback gets there, until you switch it off. <code>+LOOP:4</code> plays it four times, then carries on. LiveControl uses Ableton's own loop brackets.</dd>
         </div>
         <div>
           <dt>[STOP]</dt>
-          <dd>Ends the song, stops playback and parks the playhead on the next song, ready for Play.</dd>
+          <dd>Ends the song, stops playback and parks the playhead on the next song of your set, ready for Play.</dd>
         </div>
         <div>
           <dt>!! TUNE DOWN !!</dt>
@@ -156,11 +156,23 @@
         </div>
         <div>
           <dt>SONG END</dt>
-          <dd>Marks where a song finishes and moves on to the next song, or to the note right after it. It never stops playback.</dd>
+          <dd>Marks where a song finishes and moves on to the next song of your set, or to the note right after it. After the last song of the set, playback stops.</dd>
         </div>
         <div>
           <dt>[NEXTMARKER]</dt>
           <dd>The real start of a song. Jumping to the song lands here and skips any lead-in silence.</dd>
+        </div>
+        <div>
+          <dt>&gt; Speech <span class="tag">+PAUSE</span></dt>
+          <dd>Stops playback when it gets there and leaves the playhead on the marker, so Play carries on from that point.</dd>
+        </div>
+        <div>
+          <dt>Encore {acoustic} #slow [blue]</dt>
+          <dd>Add a description, tags and a colour right in the cue name. <code>[4:30]</code> sets the shown length, and <code>[nosong]</code> keeps a cue out of the setlist.</dd>
+        </div>
+        <div>
+          <dt>Click <span class="tag">+CONTROL</span></dt>
+          <dd>Name a device in Live with <code>+CONTROL</code> and its knobs and switches show up in the mixer, so performers can adjust their own click or gain.</dd>
         </div>
       </dl>
     </div>
@@ -177,26 +189,28 @@
 
       <div class="featgroups">
         <div class="featgroup is-new" style="--c:var(--green)">
-          <h3>New in 3.0</h3>
+          <h3>New in 3.4</h3>
           <dl>
-            <div><dt><svg class="ic" aria-hidden="true"><use href="#i-mixer"/></svg>In-ear mixer</dt><dd>Everyone sets their own monitor mix from their phone. Only the sends to <code>+RETURN</code> returns are touched, so FOH never moves.</dd></div>
-            <div><dt><svg class="ic" aria-hidden="true"><use href="#i-comms"/></svg>Crew comms</dt><dd>One-tap messages like "More click in my ears" or "Show stop" pop up on the right screens, with a Got it.</dd></div>
-            <div><dt><svg class="ic" aria-hidden="true"><use href="#i-canvas"/></svg>Canvas</dt><dd>Build your own screens: giant transport buttons, crew displays, a big click, lyrics.</dd></div>
+            <div><dt><svg class="ic" aria-hidden="true"><use href="#i-grip"/></svg>Your whole catalogue, any order</dt><dd>Keep every song in one Live set and build the show on the night. Drag, move or skip songs, or tap Play next. Playback, <code>SONG END</code> and <code>[STOP]</code> all follow your order, and it stops after the last song.</dd></div>
+            <div><dt><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg>Plugin controls</dt><dd>Devices named <code>+CONTROL</code> become cards with real knobs, switches and a power button, using Live's own readouts.</dd></div>
+            <div><dt><svg class="ic" aria-hidden="true"><use href="#i-headset"/></svg>Channel view</dt><dd>Tap a track name for one big in-ear fader plus every control on that track. Bookmark it for each performer.</dd></div>
           </dl>
         </div>
         <div class="featgroup" style="--c:var(--c-blue)">
           <h3>Playing the set</h3>
           <dl>
             <div><dt>Jump anywhere</dt><dd>Tap a song to jump to it. Expand it to reach its sections, or loop one with a single tap.</dd></div>
-            <div><dt>Performance mode</dt><dd>A big, readable now-playing view for a second device on stage, with lyrics.</dd></div>
-            <div><dt>Lyrics and notes</dt><dd>Synced lyrics follow the playhead, and <code>!! notes !!</code> warn the band before a change.</dd></div>
+            <div><dt><svg class="ic" aria-hidden="true"><use href="#i-mixer"/></svg>In-ear mixer</dt><dd>Everyone sets their own monitor mix from their phone. Only the sends to <code>+RETURN</code> returns are touched, so FOH never moves.</dd></div>
+            <div><dt><svg class="ic" aria-hidden="true"><use href="#i-comms"/></svg>Crew comms</dt><dd>One-tap messages like "More click in my ears" or "Show stop" pop up on the right screens, with a Got it.</dd></div>
+            <div><dt>Performance mode and lyrics</dt><dd>A big now-playing view for a second device on stage. Synced lyrics follow the playhead, and <code>!! notes !!</code> warn the band before a change.</dd></div>
           </dl>
         </div>
         <div class="featgroup" style="--c:var(--c-orange)">
           <h3>Making it yours</h3>
           <dl>
-            <div><dt>Colours and notes</dt><dd>Colour-code songs and keep chords, cues and reminders right on the setlist.</dd></div>
-            <div><dt>Drag to reorder</dt><dd>Rearrange songs with a mouse or your finger. Your order survives reloads.</dd></div>
+            <div><dt><svg class="ic" aria-hidden="true"><use href="#i-canvas"/></svg>Canvas</dt><dd>Build your own screens: giant transport buttons, crew displays, a big click, lyrics, and mixer or plugin widgets with just the faders and knobs each player needs.</dd></div>
+            <div><dt>Colours, notes and tags</dt><dd>Colour-code songs, add descriptions and tags, and keep chords and reminders right on the setlist.</dd></div>
+            <div><dt>Time left</dt><dd>The setlist shows how much of the set is left and roughly when it will finish.</dd></div>
             <div><dt>Connect with a QR code</dt><dd>Click the LC icon in the menu bar, scan the code, and you're connected.</dd></div>
           </dl>
         </div>
@@ -307,15 +321,15 @@ cp -r /Applications/LiveControl.app/Contents/Resources/LiveControl/node_modules/
       <div class="get-copy">
         <p class="eyebrow">Download</p>
         <h2 id="get-title">Get LiveControl</h2>
-        <p>Free, open source and runs entirely on your own network. <span data-version>Version 3.0.0</span><span data-size></span>.</p>
+        <p>Free, open source and runs entirely on your own network. <span data-version>Version 3.4.0</span><span data-size></span>.</p>
         <div class="notmac" data-not-mac hidden>
           <p data-not-mac-text></p>
           <button class="btn btn-ghost btn-sm" type="button" data-copy-link>Copy download link</button>
         </div>
       </div>
       <div class="get-actions">
-        <a class="btn btn-lg btn-ink" href="https://github.com/35socks/LiveControl/releases/download/V3.0.0/LiveControl-v3.0.0.zip" data-download><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Download for Mac</a>
-        <p class="get-links"><a href="https://github.com/35socks/LiveControl/releases/tag/V3.0.0" data-release>What's new in 3.0</a> <a href="https://github.com/35socks/LiveControl">Source code</a></p>
+        <a class="btn btn-lg btn-ink" href="https://github.com/35socks/LiveControl/releases/download/V3.4.0/LiveControl-v3.4.0.zip" data-download><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Download for Mac</a>
+        <p class="get-links"><a href="https://github.com/35socks/LiveControl/releases/tag/V3.4.0" data-release>What's new in 3.4</a> <a href="https://github.com/35socks/LiveControl">Source code</a></p>
       </div>
     </div>
   </section>
@@ -331,6 +345,7 @@ cp -r /Applications/LiveControl.app/Contents/Resources/LiveControl/node_modules/
         <details name="faq" id="faq-internet"><summary>Does it need internet?</summary><p>No. Your devices talk to LiveControl directly over your local Wi-Fi. Nothing leaves your network.</p></details>
         <details name="faq" id="faq-devices"><summary>Which devices can I use?</summary><p>Anything with a modern browser: iPhone, iPad, Android, or another computer. There's nothing to install on them.</p></details>
         <details name="faq" id="faq-connect"><summary>My phone can't connect.</summary><p>Check that both devices are on the same Wi-Fi network, and that macOS has allowed LiveControl to use the local network when prompted.</p></details>
+        <details name="faq" id="faq-order"><summary>Can I keep all my songs in one Live set?</summary><p>Yes. Lay out your whole catalogue in one arrangement, then pick and order the set in LiveControl. Skipped songs wait in a "Not in this set" list. Songs flow into the next song of your set even if they're far apart in Live, and playback stops after the last one. A song that sits last on Live's timeline needs a <code>SONG END</code> or <code>[STOP]</code> marker so LiveControl knows where it ends.</p></details>
         <details name="faq" id="faq-storage"><summary>Where are my notes and colours stored?</summary><p>On your Mac, in <code>~/Library/Application Support/LiveControl</code>.</p></details>
         <details name="faq" id="faq-node"><summary>Do I need to install Node.js?</summary><p>Not for the Mac app. It bundles everything it needs.</p></details>
         <details name="faq" id="faq-cost"><summary>What does it cost?</summary><p>Nothing. LiveControl is free and open source, and the code is on GitHub.</p></details>
@@ -343,7 +358,7 @@ cp -r /Applications/LiveControl.app/Contents/Resources/LiveControl/node_modules/
   <div class="foot-in">
     <a class="brand" href="#top"><span class="logo" aria-hidden="true">LC</span>LiveControl</a>
     <nav class="foot-links" aria-label="Project links">
-      <a href="https://github.com/35socks/LiveControl/releases/download/V3.0.0/LiveControl-v3.0.0.zip" data-download>Download</a>
+      <a href="https://github.com/35socks/LiveControl/releases/download/V3.4.0/LiveControl-v3.4.0.zip" data-download>Download</a>
       <a href="https://github.com/35socks/LiveControl/releases" data-release>Release notes</a>
       <a href="https://github.com/35socks/LiveControl">Source code</a>
     </nav>

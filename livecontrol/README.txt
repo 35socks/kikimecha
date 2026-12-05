@@ -18,7 +18,7 @@ Look
   the in-ear mixer, Performance view and Comms.
 
 Downloads
-  Links point at https://github.com/35socks/LiveControl/releases (V3.0.0).
+  Links point at https://github.com/35socks/LiveControl/releases (V3.4.0).
   On load, script.js asks the GitHub API for the latest release and updates the
-  version, size and download links. If that fails, the built-in V3.0.0 link is used.
+  version, size and download links. If that fails, the built-in V3.4.0 link is used.
   To change the repo, edit REPO at the top of script.js and the hrefs in index.html.
